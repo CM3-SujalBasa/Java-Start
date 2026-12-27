@@ -10,15 +10,15 @@ public class p {
     public static int j=0;
     public static void main(String args[])    {
         int i=0;
-        System.out.print("ENter the acc no: ");
+        System.out.print("Enter the acc no: ");
         acc1 = sc.nextLine();
-        System.out.print("ENter the password: ");
+        System.out.print("Enter the password: ");
         pass1=sc.nextLine();
 
         if((acc1.equals(accno)) && (pass1.equals(pass)))
         {
             do{
-            System.out.print("===============Welcome==================\n"+
+            System.out.print("\n===============Welcome==================\n"+
                 "1.  Deposite\n"+
                 "2. Withdraw\n"+
                 "3. Balance\n"+
@@ -28,42 +28,55 @@ public class p {
             i=sc.nextInt();
             if (i!=5) {
                 bal(i);   
+            }else{
+                System.out.print("Thank You please visit again!!!");
             }
         }while(i!=5);
         }else{
-            System.out.print("Thank You!!! Visit again!!!");
+            System.out.print("Username or Password is not right!!!!!");
         }
     }
     
     public static void bal(int i){
         switch (i) {
             case 1:
-                System.out.print("Enter the deposite amount");
+                System.out.print("\nEnter the deposite amount: ");
                 j=sc.nextInt();
                 if(j>0){
                     acc+=j;
                     accinfo.add("=========\n Deposit amount : "+j+" Total amount = "+acc);
-                    System.out.print("The total amount after deposite is = "+acc);
+                    System.out.print("\nThe total amount after deposite is = "+acc);
                 }else{
-                    System.out.print("Amount must be greater than 0");
+                    System.out.print("\nAmount must be greater than 0");
                 }
                 break;
             
             case 2:
-                System.out.print("Enter the Withdraw amount");
+                System.out.print("\nEnter the Withdraw amount: ");
                 j=sc.nextInt();
-                if(j>0){
+                int t =acc;
+                ArrayList<String> arr = new ArrayList<>();
+                int go=0;
+                if (j>0) go+=1 ; else arr.add("\n Withdraw amount must be greater than 0!!!!");
+                if (j<=acc) go+=1 ; else arr.add("\n The Withdraw amount is greater than balance!!!!"+
+                                                "\n Current Balance= "+acc);
+                if ((t-j)>=25000) go+=1 ; else arr.add("\n Minimum Amount in account must be 25000!!!"+
+                                                        "\n Current Balance= "+acc);
+                
+                if(go==3){
                     acc-=j;
                     accinfo.add("=========\nWithdraw amount : "+j+" Total amount = "+acc);
-                    System.out.print("The total amount after withdraw is = "+acc);
+                    System.out.print("\nThe total amount after withdraw is = "+acc);
                 }else{
-                    System.out.print("Amount must be greater than 0");
+                    for (String x : arr) {
+                        System.out.print(x);
+                    }
                 }
                 break;
             
             case 3:
                     accinfo.add("=========\nTotal Balance = "+acc);
-                    System.out.print("The Total Balance = "+acc);
+                    System.out.print("\nThe Total Balance = "+acc);
                 break;
             
             case 4:
@@ -72,13 +85,9 @@ public class p {
                         System.out.print(k);
                     }
                 break;
-            
-            case 5:
-                    System.out.print("\n=================Visit Again Thank You!!!!=====================");
-                break;
         
             default:
-                System.out.print("Please enter only 1 to 5 options!!!");
+                System.out.print("\nPlease enter only 1 to 5 options!!!");
                 break;
         }
     }

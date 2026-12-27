@@ -1,4 +1,3 @@
-import java.io.*;
 import java.util.*;
 /*
 Initial Balance = ₹25,000
@@ -20,80 +19,93 @@ Deposit must be positive.
 Print every transaction.
 */
 class atm{
-    public static int bal=25000;
-    public static String acc="101";
-    public static String pass1="abc123$";
-    public static Scanner sc=new Scanner(System.in);
-    public static String accno,pass;
+    public static int acc = 25000;
+    public static String accno = "A100";
+    public static String pass = "123$";
+    public static String acc1,pass1;
     public static ArrayList<String> accinfo = new ArrayList<>();
+    public static Scanner sc =new Scanner(System.in);
     public static int j=0;
-    public static void main(String[] args){
-        int i;
-        System.out.print("Enter the account no:");
-        accno= sc.nextLine();
-        System.out.print("Enter the password:");
-        pass= sc.nextLine();
-        if ((accno.equals(acc) && pass.equals(pass1))) {
-                do{
-                System.out.print("\n========================================\n1 Deposit\r\n" + //
-                                "2 Withdraw\r\n" + //
-                                "3 Balance\r\n" + //
-                                "4 Mini Statement\r\n" + //
-                                "5 Exit\r\n========================================\n");
-                System.out.print("Enter the option: ");
-                i=sc.nextInt();
-                if (i!=5) {
-                    bal1(i);
-                }
-                }while(i!=5);
-                System.out.print("\n!!!THANK YOU FOR VISITING!!!");
+    public static void main(String args[])    {
+        int i=0;
+        System.out.print("Enter the acc no: ");
+        acc1 = sc.nextLine();
+        System.out.print("Enter the password: ");
+        pass1=sc.nextLine();
+
+        if((acc1.equals(accno)) && (pass1.equals(pass)))
+        {
+            do{
+            System.out.print("\n===============Welcome==================\n"+
+                "1.  Deposite\n"+
+                "2. Withdraw\n"+
+                "3. Balance\n"+
+                "4. Mini Statement\n"+
+                "5. Exit\n Entered value ="
+            );
+            i=sc.nextInt();
+            if (i!=5) {
+                bal(i);   
+            }else{
+                System.out.print("Thank You please visit again!!!");
+            }
+        }while(i!=5);
         }else{
-            System.out.print("\n!!!Account no. or Password is not Valid!!!");
+            System.out.print("Username or Password is not right!!!!!");
         }
     }
-    public static void bal1(int i1) {
-        switch (i1) {
+    
+    public static void bal(int i){
+        switch (i) {
             case 1:
-                System.out.print("Enter the amount to deposit:");
+                System.out.print("\nEnter the deposite amount: ");
                 j=sc.nextInt();
-                if (j>0) {
-                    bal+=j;
-                    accinfo.add("Deposit: +"+String.valueOf(j)+" Balance: "+String.valueOf(bal)+"\n");
-                    System.out.print("\nThe total amount = "+bal);
+                if(j>0){
+                    acc+=j;
+                    accinfo.add("=========\n Deposit amount : "+j+" Total amount = "+acc);
+                    System.out.print("\nThe total amount after deposite is = "+acc);
                 }else{
-                    System.out.print("Enter amount greater than 0!!!");
+                    System.out.print("\nAmount must be greater than 0");
                 }
                 break;
+            
             case 2:
-                System.out.print("Enter the amount to withdraw:");
+                System.out.print("\nEnter the Withdraw amount: ");
                 j=sc.nextInt();
-                if(j<0){
-                    System.out.print("Enter amount greater than 0!!!");
-                }else if (j<=bal) {
-                    bal=bal-j;   
-                    accinfo.add("Withdraw: -"+String.valueOf(j)+" Balance: "+String.valueOf(bal)+"\n");
-                    System.out.print("\nThe total amount = "+bal);
-                }
-                else{
-                    System.out.print("The amount is insufficient!!!");
+                int t =acc;
+                ArrayList<String> arr = new ArrayList<>();
+                int go=0;
+                if (j>0) go+=1 ; else arr.add("\n Withdraw amount must be greater than 0!!!!");
+                if (j<=acc) go+=1 ; else arr.add("\n The Withdraw amount is greater than balance!!!!"+
+                                                "\n Current Balance= "+acc);
+                if ((t-j)>=25000) go+=1 ; else arr.add("\n Minimum Amount in account must be 25000!!!"+
+                                                        "\n Current Balance= "+acc);
+                
+                if(go==3){
+                    acc-=j;
+                    accinfo.add("=========\nWithdraw amount : "+j+" Total amount = "+acc);
+                    System.out.print("\nThe total amount after withdraw is = "+acc);
+                }else{
+                    for (String x : arr) {
+                        System.out.print(x);
+                    }
                 }
                 break;
+            
             case 3:
-                accinfo.add("Balance: +"+String.valueOf(bal)+"\n");
-                System.out.print("The total amount = "+bal);
+                    accinfo.add("=========\nTotal Balance = "+acc);
+                    System.out.print("\nThe Total Balance = "+acc);
                 break;
+            
             case 4:
-                System.out.println("\n-----------Mini-Statement---------");
-                System.out.print("\nAccount holder -: Sujal S. Basa\n");
-                for (String k : accinfo) {
-                    System.out.print(k);
-                }
+                    System.out.print("==============\nMini Statement=======\n");
+                    for (String k : accinfo) {
+                        System.out.print(k);
+                    }
                 break;
-            case 5:
-                System.out.print("\nThank You!!! \n See You Soon!!!");
-                break;
+        
             default:
-                System.out.print("\n Please enter only (1-5) options!!!");
+                System.out.print("\nPlease enter only 1 to 5 options!!!");
                 break;
         }
     }
